@@ -6,27 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
+    public function up(): void
     {
+        // Tabel pivot: satu baris = satu pembelian buku oleh seorang reader.
         Schema::create('book_reader', function (Blueprint $table) {
-            $table->unsignedBigInteger('Book_Id');
-            $table->foreign('Book_Id')->references('id')->on('books')->onDelete('restrict');
-            $table->unsignedBigInteger('Reader_Id');
-            $table->foreign('Reader_Id')->references('id')->on('readers')->onDelete('restrict');
+            $table->id();
+            $table->foreignId('book_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('reader_id')->constrained()->cascadeOnDelete();
+            $table->unsignedInteger('quantity')->default(1);
+            $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('book_reader');
     }

@@ -6,39 +6,29 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
+    public function up(): void
     {
         Schema::create('books', function (Blueprint $table) {
             $table->id();
-            $table->string('Title');
-            $table->date('PublicationDate');
-            $table->string('Cost');
-            $table->string('Author');
-            $table->string('ISBN');
-            $table->string('Publisher');
-            $table->string('PrintWeight');
-            $table->string('printWidth');
-            $table->string('printLength');
-            $table->integer('Page');
-            $table->foreignId('Category_Id');
-            $table->foreignId('Formats_Id');
-            $table->integer('Stock');
-            $table->string('Image');
+            $table->string('title')->unique();
+            $table->string('author');
+            $table->string('isbn', 13)->unique();
+            $table->string('publisher');
+            $table->date('publication_date');
+            $table->unsignedInteger('pages');
+            $table->unsignedInteger('weight_grams');
+            $table->decimal('width_cm', 5, 1);
+            $table->decimal('length_cm', 5, 1);
+            $table->unsignedInteger('price');
+            $table->unsignedInteger('stock')->default(0);
+            $table->string('image');
+            $table->foreignId('category_id')->constrained()->restrictOnDelete();
+            $table->foreignId('format_id')->constrained()->restrictOnDelete();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('books');
     }
