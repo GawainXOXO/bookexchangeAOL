@@ -1,0 +1,27 @@
+:root {
+    --brand: #4f5d95;
+    --brand-dark: #3c4775;
+    --surface: #f6f7fb;
+}
+
+body { background: var(--surface); }
+
+.brand { color: var(--brand) !important; font-weight: 700; letter-spacing: -.02em; }
+.search-form { max-width: 420px; }
+
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-brand:hover, .btn-brand:focus { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+
+.book-card { border: 0; border-radius: .75rem; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+.book-card:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1.25rem rgba(30, 40, 80, .12); }
+.book-cover { aspect-ratio: 3 / 4; object-fit: cover; background: #e9ecf3; width: 100%; }
+.book-cover-lg { max-height: 460px; object-fit: contain; background: #fff; }
+.book-title { font-size: .95rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+
+.thumb { width: 48px; height: 64px; object-fit: cover; border-radius: .25rem; }
+
+.category-pills .btn { border-radius: 999px; }
+
+.site-footer { background: #fff; border-top: 1px solid #e3e6ef; }
+
+.spec-table th { width: 40%; font-weight: 500; color: #6c757d; }

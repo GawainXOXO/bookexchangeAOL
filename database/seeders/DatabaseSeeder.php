@@ -2,22 +2,17 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     *
-     * @return void
-     */
     public function run(): void
     {
+        // Urutan penting: buku butuh kategori & format yang sudah ada.
         $this->call([
-            formatSeeder::class,
-            BookSeeder::class,
             CategorySeeder::class,
+            FormatSeeder::class,
+            BookSeeder::class,
         ]);
     }
 }

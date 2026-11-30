@@ -1,44 +1,21 @@
 <?php
-use App\Http\Controllers\BookController;
-use App\Http\Controllers\ReaderController;
-use App\Http\Controllers\CategoryController;
+
+use App\Http\Controllers\Admin\BookController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ReaderController;
+use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+// Halaman pembeli
+Route::get('/', [ShopController::class, 'index'])->name('shop.index');
+Route::get('/books/{book}', [ShopController::class, 'show'])->name('shop.show');
+Route::get('/books/{book}/checkout', [ShopController::class, 'checkout'])->name('shop.checkout');
+Route::post('/books/{book}/checkout', [ShopController::class, 'purchase'])->name('shop.purchase');
 
-Route::get('/', [BookController::class, 'show'])->name('home');
-
-Route::get('/create-book', [BookController::class, 'createBook'])->name('createbook');
-
-Route::post('/store-book', [BookController::class,'storeBook']);
-
-Route::get('/edit-book/{id}', [BookController::class, 'edit'])->name('edit');
-
-Route::patch('/update-book/{id}', [BookController::class, 'update'])->name('update');
-
-Route::delete('/delete-book/{id}', [BookController::class, 'delete'])->name('delete');
-
-Route::get('/create-category', [CategoryController::class, 'createCategory']);
-
-Route::post('/store-category', [CategoryController::class, 'storeCategory']);
-
-Route::get('/view-reader', [ReaderController::class, 'viewReader']);
-
-Route::get('/view-book', [ReaderController::class,  'viewBook']);
-
-Route::get('/collection', [BookController::class, 'showCollection'])->name('custhome');
-
-Route::get('/detail-book/{id}', [BookController::class, 'showBook'])->name('detail');
-
-Route::get('/book-payment/{id}', [BookController::class, 'showPayment'])->name('payment');
-
-Route::post('/store-reader/{id}', [ReaderController::class, 'storeReader'])->name('addreader');
+// Halaman admin
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::redirect('/', '/admin/books');
+    Route::resource('books', BookController::class)->except('show');
+    Route::resource('categories', CategoryController::class)->only(['index', 'store', 'destroy']);
+    Route::get('readers', [ReaderController::class, 'index'])->name('readers.index');
+});
